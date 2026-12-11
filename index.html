@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Something I want you to know — Kody</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    :root {
+      color-scheme: light
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: #f5eee4;
+      color: #352d29;
+      font-family: Georgia, serif;
+      overflow-x: hidden
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .17;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.35' d='M0 0h180v180H0z'/%3E%3C/svg%3E")
+    }
+
+    #sky,
+    #heart-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    #sky {
+      background: radial-gradient(ellipse at 20% 20%, #edc8ba88, transparent 55%), radial-gradient(ellipse at 90% 80%, #e7c5a977, transparent 55%);
+      animation: ambient 12s ease-in-out infinite alternate
+    }
+
+    @keyframes ambient {
+      to {
+        transform: scale(1.15) rotate(4deg)
+      }
+    }
+
+    main {
+      position: relative;
+      max-width: 760px;
+      margin: auto;
+      padding: 24px;
+      z-index: 1
+    }
+
+    .hero {
+      min-height: 90svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center
+    }
+
+    .heartbox {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin-bottom: 28px;
+      animation: drift 4s ease-in-out infinite
+    }
+
+    .heart {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 8px 8px #a65d5333);
+      animation: beat 2s ease-in-out infinite
+    }
+
+    .ring {
+      position: absolute;
+      inset: -12px;
+      border: 1px solid #b66b61;
+      border-radius: 50%;
+      animation: ripple 3s infinite
+    }
+
+    .ring:nth-child(2) {
+      animation-delay: 1.5s
+    }
+
+    @keyframes ripple {
+      from {
+        transform: scale(.7);
+        opacity: .5
+      }
+
+      to {
+        transform: scale(1.7);
+        opacity: 0
+      }
+    }
+
+    @keyframes beat {
+      50% {
+        transform: scale(1.09)
+      }
+    }
+
+    @keyframes drift {
+      50% {
+        transform: translateY(-9px) rotate(-4deg)
+      }
+    }
+
+    .kicker {
+      font: 11px system-ui;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+      color: #97584e;
+      margin-bottom: 16px
+    }
+
+    h1 {
+      font-weight: 400;
+      font-size: clamp(52px, 10vw, 100px);
+      line-height: .94;
+      letter-spacing: -.065em;
+      margin: 0 0 24px
+    }
+
+    h2 {
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      margin: 0 0 24px;
+      line-height: 1.05
+    }
+
+    p {
+      font-size: 19px;
+      line-height: 1.8;
+      margin: 0 0 20px
+    }
+
+    .hero p {
+      color: #77635b;
+      font-size: 18px
+    }
+
+    button {
+      font: 500 14px system-ui;
+      border: 1px solid #8c4c43;
+      background: #8c4c43;
+      color: #fff9ef;
+      padding: 15px 25px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: transform .25s, background .25s, box-shadow .25s;
+      animation: buttonIn .7s both
+    }
+
+    button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 7px 18px #8c4c4333;
+      background: #713d36
+    }
+
+    button:active {
+      transform: scale(.96)
+    }
+
+    button:focus-visible {
+      outline: 3px solid #c68a77;
+      outline-offset: 4px
+    }
+
+    .secondary {
+      background: transparent;
+      color: #8c4c43
+    }
+
+    .secondary:hover {
+      background: #eed8cb
+    }
+
+    .signature {
+      font-style: italic;
+      color: #97584e;
+      margin-top: 28px;
+      font-size: 21px;
+      animation: arrive 1.5s both
+    }
+
+    .card {
+      position: relative;
+      padding: clamp(22px, 6vw, 55px);
+      margin: 32px 0;
+      background: #fffaf0e8;
+      border: 1px solid #d8c5b5;
+      box-shadow: 4px 6px 0 #d9c4b344;
+      transform: rotate(-.45deg)
+    }
+
+    .card:nth-child(even) {
+      transform: rotate(.45deg)
+    }
+
+    .card:before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 40%;
+      width: 20%;
+      height: 19px;
+      background: #d8b79788;
+      transform: rotate(-4deg)
+    }
+
+    .final {
+      text-align: center
+    }
+
+    #choices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px
+    }
+
+    #reply,
+    #status {
+      margin-top: 18px
+    }
+
+    .small {
+      font: 13px system-ui
+    }
+
+    .particle,
+    .screen-heart {
+      position: absolute;
+      bottom: -50px;
+      color: #b66b61;
+      animation: float linear infinite;
+      pointer-events: none
+    }
+
+    .screen-heart {
+      width: var(--size);
+      height: var(--size);
+      color: #c47b70;
+      animation-duration: var(--duration);
+      animation-delay: var(--delay)
+    }
+
+    .screen-heart svg {
+      width: 100%
+    }
+
+    #heart-overlay {
+      z-index: 2
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate(0, 0) rotate(-15deg);
+        opacity: 0
+      }
+
+      15% {
+        opacity: .48
+      }
+
+      55% {
+        transform: translate(30px, -55vh) rotate(15deg)
+      }
+
+      85% {
+        opacity: .32
+      }
+
+      100% {
+        transform: translate(-20px, -115vh) rotate(-12deg);
+        opacity: 0
+      }
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        translate: 0 24px
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0
+      }
+    }
+
+    @keyframes buttonIn {
+      from {
+        opacity: 0;
+        scale: .95
+      }
+
+      to {
+        opacity: 1;
+        scale: 1
+      }
+    }
+
+    .hero>* {
+      animation: arrive .9s both
+    }
+
+    .hero .heartbox {
+      animation: arrive .9s both, drift 4s 1s infinite
+    }
+
+    .hero>*:nth-child(2) {
+      animation-delay: .2s
+    }
+
+    .hero>*:nth-child(3) {
+      animation-delay: .4s
+    }
+
+    .hero>*:nth-child(4) {
+      animation-delay: .6s
+    }
+
+    .hero>*:nth-child(5) {
+      animation-delay: .8s
+    }
+
+    .hero>*:nth-child(6) {
+      animation-delay: 1s
+    }
+
+    .motion-ready .card:not(.seen) {
+      opacity: 0;
+      translate: 0 40px
+    }
+
+    .card.seen {
+      animation: arrive .85s both
+    }
+
+    .card.seen>p,
+    .card.seen>h2,
+    .card.seen>.kicker {
+      animation: arrive .8s both;
+      animation-delay: calc(var(--i, 0)*100ms)
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+
+      .motion-ready .card:not(.seen) {
+        opacity: 1;
+        translate: none
+      }
+
+      #heart-overlay,
+      #sky .particle {
+        display: none
+      }
+    }
+
+    @media(max-width:480px) {
+      main {
+        padding: 16px
+      }
+
+      p {
+        font-size: 17px
+      }
+
+      .card {
+        margin: 24px 0
+      }
+
+      #choices button {
+        width: 100%
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div aria-hidden="true" id="sky"></div>
+  <main>
+    <section class="hero reveal" id="intro">
+      <div aria-hidden="true" class="heartbox">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <svg class="heart" viewbox="0 0 100 94">
+          <defs>
+            <lineargradient id="pink" x2="1" y2="1">
+              <stop stop-color="#ffd4df"></stop>
+              <stop offset="1" stop-color="#df3b70"></stop>
+            </lineargradient>
+          </defs>
+          <path d="M50 88C40 77 4 54 4 29 4 3 34 -4 50 19 66 -4 96 3 96 29 96 54 60 77 50 88Z" fill="url(#pink)"></path>
+        </svg>
+      </div>
+      <div class="kicker">A letter meant for you</div>
+      <h1>For you,<br />from me.</h1>
+      <p>There is something I've been wanting to tell you.<br />Take your time. This is for you.</p>
+      <button id="open">Open my letter ↗</button>
+      <div class="signature">This is from Kody.</div>
+    </section>
+    <section hidden="" id="letter">
+      <article class="card reveal">
+        <div class="kicker">01 / What I feel</div>
+        <h2>I genuinely like you.</h2>
+        <p>I know I've been showing you in little ways that I like you, and maybe you've already noticed it. But I don't
+          want to keep leaving you wondering what my intentions are. I want to be honest with you, because I believe you
+          deserve clarity, especially when it comes to something as personal as this.</p>
+        <p>The more we talk and the more I get to know you, the more I realize that what I feel isn't something I want
+          to ignore. I enjoy your company, even when we're just talking about ordinary things. I find myself looking
+          forward to hearing from you, knowing how your day went, and learning more about the person you are.</p>
+        <p>It's not just about having someone to talk to. It's about you. I like the way getting to know you makes even
+          the simplest moments feel meaningful. And I want to discover more about you, not just the things that are easy
+          to share, but also the dreams, thoughts, and little details that make you who you are.</p>
+      </article>
+      <article class="card reveal">
+        <div class="kicker">02 / My intentions</div>
+        <h2>I want to pursue you properly.</h2>
+        <p>I don't want to be someone who makes you feel special today and leaves you questioning everything tomorrow. I
+          want to be intentional with you. I want my actions to match my words, and I want to earn your trust naturally
+          instead of expecting you to give it to me simply because I say I like you.</p>
+        <p>I know I'm not perfect, and I won't pretend that I have everything figured out. But I'm willing to learn,
+          listen, communicate, and put in the effort. I want to understand what makes you feel appreciated, respect your
+          boundaries, and be someone you can feel comfortable being yourself around.</p>
+        <p>I want to be with you, not because I need someone to fill an empty space in my life, but because you're
+          someone I genuinely want to make room for. I want to celebrate your good days, listen when things aren't going
+          well, and share the ordinary moments in between. Even when we can't be physically together, I want to make an
+          effort to stay connected in ways that feel right for both of us.</p>
+      </article>
+      <article class="card reveal">
+        <div class="kicker">03 / No rush, just sincerity</div>
+        <h2>One day at a time.</h2>
+        <p>I'm not expecting us to have everything figured out right away. I know that feelings, trust, and a meaningful
+          connection take time to develop. I don't want to rush you into a relationship or make you feel like you owe me
+          anything because of how I feel.</p>
+        <p>What I want is the opportunity to get to know you more deeply, to show up consistently, and to let whatever
+          grows between us happen naturally. If there are things we need to understand about each other, I'm willing to
+          have those conversations. If you need space or time, I'll respect that too.</p>
+        <p>I made this because I wanted to tell you something I might not always know how to express in a conversation.
+          I like you, and my intention is to court you. Not just to win your heart, but to see whether we can build
+          something genuine together, something we both choose and feel happy about.</p>
+        <p>Whatever your answer is, I want it to come from what you truly feel. I would rather hear your honest answer
+          than have you say something just because you don't want to disappoint me.</p>
+      </article>
+      <article class="card final reveal">
+        <div class="kicker">04 / A question from my heart</div>
+        <h2>Pwede ba kitang ligawan?</h2>
+        <p>Would you give me the chance to pursue you properly and show you how sincere my intentions are, one day at a
+          time?</p>
+        <div id="choices">
+          <button data-answer="Yes, you can court me. ♡">Yes, you can ♡</button>
+          <button class="secondary" data-answer="I need more time to think.">I need more time</button>
+          <button class="secondary" data-answer="I'm not ready to be courted.">Not right now</button>
+        </div>
+        <p id="reply" role="status"></p>
+        <button class="secondary" hidden="" id="copy">Copy my answer</button>
+        <p class="small" id="status" role="status"></p>
+        <div class="signature">With genuine intentions,<br />This is from Kody, Message me on Ig, Loveeyaaa</div>
+      </article>
+    </section>
+  </main>
+  <div aria-hidden="true" id="heart-overlay"></div>
+  <script>
+    const overlay = document.querySelector('#heart-overlay');
+    for (let i = 0; i < 14; i++) {
+      const item = document.createElement('span');
+      item.className = 'screen-heart';
+      const duration = 8 + Math.random() * 9;
+      const size = 14 + Math.random() * 25;
+      item.style.cssText = `left:${i < 7 ? Math.random() * 15 : 85 + Math.random() * 12}%;--size:${size}px;--duration:${duration}s;--delay:${-Math.random() * duration}s;--pink:${['#ff709e', '#ffb4cb', '#ed4c80'][i % 3]}`;
+      item.innerHTML = '<svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 29C12 25 2 19 2 10A8 8 0 0 1 16 5 8 8 0 0 1 30 10C30 19 20 25 16 29Z"/></svg>';
+      overlay.append(item);
+    }
+
+    const sky = document.querySelector('#sky');
+    for (let i = 0; i < 22; i++) {
+      const heart = document.createElement('span');
+      heart.className = 'particle';
+      heart.textContent = i % 3 === 0 ? '♥' : '♡';
+      heart.style.cssText = `left:${Math.random() * 100}%;font-size:${10 + Math.random() * 26}px;animation-duration:${9 + Math.random() * 14}s;animation-delay:${-Math.random() * 23}s`;
+      sky.append(heart);
+    }
+    document.querySelector('#open').addEventListener('click', () => {
+      document.querySelector('#intro').hidden = true;
+      document.querySelector('#letter').hidden = false;
+      window.scrollTo(0, 0);
+    });
+    let answer = '';
+    const status = document.querySelector('#status');
+    document.querySelectorAll('[data-answer]').forEach(button => {
+      button.addEventListener('click', () => {
+        answer = button.dataset.answer;
+        document.querySelector('#reply').textContent = answer.startsWith('Yes') ? 'Thank you for giving me a chance. I look forward to getting to know you more. ♡' : 'Thank you for being honest with me. I respect your answer.';
+        document.querySelector('#copy').hidden = false;
+        status.textContent = 'Your answer stays here until you choose to share it with Kody.';
+      });
+    });
+    document.querySelector('#copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(answer);
+        status.textContent = 'Copied! Paste it into your chat with Kody.';
+      } catch {
+        status.textContent = 'You can manually copy this answer: ' + answer;
+      }
+    });
+
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.body.classList.add('motion-ready');
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('seen'); observer.unobserve(entry.target); } }), { threshold: 0.08 });
+      document.querySelectorAll('.card').forEach(card => { Array.from(card.children).forEach((child, i) => child.style.setProperty('--i', i)); observer.observe(card); });
+    }
+  </script>
+</body>
+
+</html>
